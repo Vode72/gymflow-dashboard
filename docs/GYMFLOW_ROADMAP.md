@@ -35,7 +35,7 @@ Documentation only. GF-BASE-001 groups all five steps under the single-actor exc
 | GF-BASE-001B | Current task | — | GF-BASE-001A | Documentation alignment | README and instructions match source and DUR-1B |
 | GF-BASE-001C | Current task | — | GF-BASE-001A | Roadmap consolidation | Complete sequence and gates mapped |
 | GF-BASE-001D | Current task | — | GF-BASE-001A | Thesis evidence foundation | Six research files and evidence limits recorded |
-| GF-BASE-001E | Current task | — | GF-BASE-001A?D | Consistency review | Allowlist, links, IDs, CSV and staged diff validated |
+| GF-BASE-001E | Current task | — | GF-BASE-001A–D | Consistency review | Allowlist, links, IDs, CSV and staged diff validated |
 
 ## Phase 2 — Native Agent Foundation
 
@@ -47,13 +47,13 @@ Static evidence precedes runtime; environment results are independent. Proposed 
 | --- | --- | --- | --- | --- | --- |
 | GF-AGENT-002A | PLANNED | — | GF-BASE-001 | Verify official OpenAI documentation | Supported settings and environments sourced |
 | GF-AGENT-002B | PLANNED | — | GF-AGENT-002A | Configure Controller and six subagents | Six distinct role definitions load |
-| GF-AGENT-002C | PLANNED | — | GF-AGENT-002A?B | Define instructions and permission policy | Roles, sandbox and approval policy mapped |
-| GF-AGENT-002D | PLANNED | — | GF-AGENT-002B?C | Static verification | Configuration and role definitions inspected |
+| GF-AGENT-002C | PLANNED | — | GF-AGENT-002A–B | Define instructions and permission policy | Roles, sandbox and approval policy mapped |
+| GF-AGENT-002D | PLANNED | — | GF-AGENT-002B–C | Static verification | Configuration and role definitions inspected |
 | GF-AGENT-003A | PLANNED | — | GF-AGENT-002D | Local Codex CLI runtime verification | CLI RT evidence recorded |
 | GF-AGENT-003B | PLANNED | — | GF-AGENT-002D | VS Code runtime verification | Extension RT evidence recorded |
 | GF-AGENT-003C | PLANNED | — | GF-AGENT-002D | Codex Cloud runtime verification | Cloud RT evidence and limitations recorded |
 | GF-AGENT-003D | PLANNED | — | Static and applicable runtime evidence | First bounded native-agent workflow | Real handoffs, correction limits and PR demonstrated |
-| GF-AGENT-003E | PLANNED | — | GF-AGENT-003C?D | Complete mobile-controlled workflow | Phone actions and desktop dependencies evidenced |
+| GF-AGENT-003E | PLANNED | — | GF-AGENT-003C–D | Complete mobile-controlled workflow | Phone actions and desktop dependencies evidenced |
 
 [Proposed native configuration paths](GYMFLOW_AGENT_VERIFICATION.md#planned-configuration) require official documentation verification during GF-AGENT-002A.
 
@@ -61,15 +61,15 @@ Static evidence precedes runtime; environment results are independent. Proposed 
 
 **Prerequisites.** Phase 2, existing SAFE regressions.
 
-Preserve current tests. Opera remains blocked until executed in Opera.
+Preserve current tests. QA-OPERA-1 remains BLOCKED until the existing cases run in Opera. While it is BLOCKED, QA-1 cannot be completed.
 
 | Task | Status | Priority | Prerequisite | Objective | Acceptance |
 | --- | --- | --- | --- | --- | --- |
 | CI-001A | PLANNED | — | Phase 2, existing SAFE suites | Node environment and test commands | Check preferred Node 24 LTS and unify commands |
 | CI-001B | PLANNED | — | CI-001A | GitHub Actions foundation | Reproducible checks on a PR |
-| CI-001C | PLANNED | — | CI-001A?B | Automated Chromium regressions | Existing protection scenarios run in CI |
-| CI-001D | PLANNED | — | CI-001B?C | Main protection and approval gates | Repository capabilities evidenced, human merge retained |
-| CI-001E | PLANNED | — | CI-001A?D | CI research evidence | Link actual runs and report coverage limits |
+| CI-001C | PLANNED | — | CI-001A–B | Automated Chromium regressions | Existing protection scenarios run in CI |
+| CI-001D | PLANNED | — | CI-001B–C | Main protection and approval gates | Repository capabilities evidenced, human merge retained |
+| CI-001E | PLANNED | — | CI-001A–D | CI research evidence | Link actual runs and report coverage limits |
 | QA-OPERA-1 | BLOCKED | — | Official Opera environment; existing SAFE-4B tests | Complete Opera verification | Official Opera environment and cases 1.1–1.8 evidenced |
 | MOBILE-1C | PLANNED | — | Agreed device matrix; resolve Opera follow-up where applicable | Mobile QA | Agreed physical Android/iOS cases and actual devices recorded |
 | QA-1 | PLANNED | — | CI-001C, QA-OPERA-1 and MOBILE-1C | Overall regression verification | Browser and mobile matrix results recorded |
@@ -78,7 +78,7 @@ Preserve current tests. Opera remains blocked until executed in Opera.
 
 ## Phase 4 — TypeScript
 
-**Prerequisites.** Phase 3.
+**Prerequisites.** Complete Phase 3 before starting TS-0, including QA-1. While QA-OPERA-1 blocks QA-1, TS-0 waits. Any change to this gate requires explicit owner approval and an update to this roadmap.
 
 Preserve behavior, storage and validation. No unrelated features. Subdivide TS-3 if needed.
 
@@ -101,15 +101,15 @@ Coordinate view changes with Phase 6. Avoid duplicate implementation.
 | UI-001A | PLANNED | — | TS-4 | MUI foundation | MUI integrated and centralized theme entry works |
 | UI-001B | PLANNED | — | UI-001A | Design tokens and typography | Shared tokens and typography verified |
 | UI-001C | PLANNED | — | UI-001B | Themes and appearance modes | Warm Beige, Slate Blue and Forest Green each support light/dark/system |
-| UI-001D | PLANNED | — | UI-001A?C | AppShell, header and navigation | Mobile safe area and navigation verified |
-| UI-001E | PLANNED | — | UI-001A?D | Shared components | Common controls use centralized tokens |
-| UI-002 | PLANNED | — | UI-001D?E and matching feature scope | Today dashboard | Home flows work in shared shell |
-| UI-003 | PLANNED | — | UI-001D?E and matching feature scope | Workout and exercise detail | Logging and exercise interactions preserved |
-| UI-004 | PLANNED | — | UI-001D?E and matching feature scope | History | Session details and navigation verified |
-| UI-005 | PLANNED | — | UI-001D?E and matching feature scope | Progress | Statistics remain usable on mobile |
-| UI-006 | PLANNED | — | UI-001D?E and matching feature scope | Program and exercise bank | Editing flows tested with Phase 6 |
-| UI-007 | PLANNED | — | UI-001D?E and matching feature scope | Settings | Appearance and data controls verified |
-| UI-008 | PLANNED | — | Applicable UI-002?007 and Phase 6 work | Accessibility, legacy CSS and QA | Applicable accessibility and regression matrix recorded |
+| UI-001D | PLANNED | — | UI-001A–C | AppShell, header and navigation | Mobile safe area and navigation verified |
+| UI-001E | PLANNED | — | UI-001A–D | Shared components | Common controls use centralized tokens |
+| UI-002 | PLANNED | — | UI-001D–E and matching feature scope | Today dashboard | Home flows work in shared shell |
+| UI-003 | PLANNED | — | UI-001D–E and matching feature scope | Workout and exercise detail | Logging and exercise interactions preserved |
+| UI-004 | PLANNED | — | UI-001D–E and matching feature scope | History | Session details and navigation verified |
+| UI-005 | PLANNED | — | UI-001D–E and matching feature scope | Progress | Statistics remain usable on mobile |
+| UI-006 | PLANNED | — | UI-001D–E and matching feature scope | Program and exercise bank | Editing flows tested with Phase 6 |
+| UI-007 | PLANNED | — | UI-001D–E and matching feature scope | Settings | Appearance and data controls verified |
+| UI-008 | PLANNED | — | Applicable UI-002–007 and Phase 6 work | Accessibility, legacy CSS and QA | Applicable accessibility and regression matrix recorded |
 
 ## Phase 6 — Functional MVP
 
@@ -133,15 +133,15 @@ Coordinate views with Phase 5. Preserve approved requirements when subdividing. 
 | DATA-2 | PLANNED | P1 | DATA-1 | Backup and restore | Recovery verified with representative synthetic data |
 | HIST-3 | PLANNED | P2 | HIST-SAFE-1, HIST-2 | Search, filtering and controlled deletion | Matching entries and explicit deletion verified |
 | WORKOUT-2 | PLANNED | P2 | WORKOUT-1 | Free-form workouts | Save a workout without a predefined day |
-| PROG-3 | PLANNED | P2 | PROG-1?2 | Statistics and charts | Filters and weekly/monthly summaries match saved data |
-| CAL-3 | PLANNED | P2 | CAL-1?2 | Future workout planning | Planned entries remain separate from sessions |
+| PROG-3 | PLANNED | P2 | PROG-1–2 | Statistics and charts | Filters and weekly/monthly summaries match saved data |
+| CAL-3 | PLANNED | P2 | CAL-1–2 | Future workout planning | Planned entries remain separate from sessions |
 | CAL-4 | PLANNED | P2 | CAL-3 | Move and cancel planned workouts | Only planning entries change |
-| HOME-1 | PLANNED | P2 | CAL-1?2 | Weekly calendar preview | Concise preview shows relevant days |
-| SETTINGS-1 | PLANNED | P2 | UI-001C, DATA-1?2 | Settings completion | Profile, appearance and data controls integrated |
+| HOME-1 | PLANNED | P2 | CAL-1–2 | Weekly calendar preview | Concise preview shows relevant days |
+| SETTINGS-1 | PLANNED | P2 | UI-001C, DATA-1–2 | Settings completion | Profile, appearance and data controls integrated |
 | ACH-1 | PLANNED | P3 | PROG-1 | Achievements | Defined criteria use saved sessions |
-| CAL-5 | PLANNED | P3 | CAL-3?4 | Reminders | User-controlled reminders tested |
+| CAL-5 | PLANNED | P3 | CAL-3–4 | Reminders | User-controlled reminders tested |
 | REST-1 | PLANNED | P3 | Workout logging | Rest timer | Timer fits the logging workflow |
-| PROGRAM-3 | PLANNED | P3 | PROGRAM-1?2 | Additional program enhancements | Approved enhancement verified separately |
+| PROGRAM-3 | PLANNED | P3 | PROGRAM-1–2 | Additional program enhancements | Approved enhancement verified separately |
 | I18N-1 | PLANNED | P3 | Approved locale scope | Additional localization | Approved locale coverage validated |
 
 ## Phase 7 — GymFlow 1.0
@@ -153,7 +153,7 @@ PWA technology remains a future decision. Release criteria are pending.
 | Task | Status | Priority | Prerequisite | Objective | Acceptance |
 | --- | --- | --- | --- | --- | --- |
 | PWA-001A | PLANNED | — | Standalone app shell and resources | PWA implementation and installation | Verify manifest integration, resource availability and install behavior |
-| PWA-001B | PLANNED | — | PWA-001A, DATA-1?2 | Offline implementation and verification | Verify offline startup, data, and resource lifecycle |
+| PWA-001B | PLANNED | — | PWA-001A, DATA-1–2 | Offline implementation and verification | Verify offline startup, data, and resource lifecycle |
 | RELEASE-1 | PLANNED | — | All release criteria below | GymFlow 1.0 Release Gate | All criteria below evidenced and owner approves |
 
 ### GymFlow 1.0 release criteria
@@ -185,17 +185,17 @@ Garmin eligibility depends on verified access, terms and feasibility. Use synthe
 | OP-002B | PLANNED | — | OP-002A | Separate Python POC | Bounded data flow evidenced without secrets |
 | OP-002C | PLANNED | — | OP-002B | Data fields and formats | Compatibility and missing data documented |
 | OP-002D | PLANNED | — | OP-002C | Garmin/GymFlow domain comparison | Mapping and provenance risks documented |
-| OP-002E | PLANNED | — | OP-002A?D | Feasibility report and decision | Decision justified against evidence |
+| OP-002E | PLANNED | — | OP-002A–D | Feasibility report and decision | Decision justified against evidence |
 | ARCH-1 | PLANNED | — | Standalone MVP foundation | Production architecture refinement | Boundaries, approved dependencies and risks recorded |
 | ARCH-2 | PLANNED | — | ARCH-1 | PostgreSQL data model | Ownership, constraints, migrations and snapshots reviewed |
-| ARCH-3 | PLANNED | — | ARCH-1?2 | Supabase environment setup | Environments and credentials separated |
+| ARCH-3 | PLANNED | — | ARCH-1–2 | Supabase environment setup | Environments and credentials separated |
 | AUTH-1 | PLANNED | — | ARCH-3 | Authentication | Lifecycle cases verified |
-| AUTH-2 | PLANNED | — | ARCH-2?3, AUTH-1 | User-specific RLS | Two accounts and unauthorized cases verified |
-| AUTH-3 | PLANNED | — | AUTH-1?2 | Account management | Export and controlled deletion verified |
+| AUTH-2 | PLANNED | — | ARCH-2–3, AUTH-1 | User-specific RLS | Two accounts and unauthorized cases verified |
+| AUTH-3 | PLANNED | — | AUTH-1–2 | Account management | Export and controlled deletion verified |
 | STORAGE-1 | PLANNED | — | ARCH-1; local data compatibility | IndexedDB | Structured data and legacy compatibility tested |
 | SYNC-1 | PLANNED | — | STORAGE-1, AUTH-2 | Synchronization queue | Offline writes retry idempotently |
 | SYNC-2 | PLANNED | — | SYNC-1 | Conflict handling | Meaningful conflicts surface and both versions persist |
-| SYNC-3 | PLANNED | — | SYNC-1?2, AUTH-3 | Local-data migration to accounts | Explicit authorized migration preserves records |
+| SYNC-3 | PLANNED | — | SYNC-1–2, AUTH-3 | Local-data migration to accounts | Explicit authorized migration preserves records |
 | GARMIN-1 | PLANNED | — | OP-002E and applicable access terms | Production integration feasibility decision | Verified access, terms and feasibility support decision |
 | GARMIN-2 | PLANNED | — | GARMIN-1, AUTH-2 | User-specific integration | Consent and ownership boundaries verified |
 | GARMIN-3 | PLANNED | — | GARMIN-2 | Activity import | Provenance and duplicate handling verified without silent replacement |

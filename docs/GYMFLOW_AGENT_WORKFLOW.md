@@ -1,5 +1,32 @@
 # GymFlow — Agent-assisted Development Workflow
 
+## Approved target workflow
+
+Native configuration and runtime execution remain planned and unverified. GF-BASE-001 alone has explicit approval for one Codex actor to perform the responsibilities sequentially. Report that exception, zero launched agents and self-review in the task and research records. Any future single-actor fallback requires explicit approval.
+
+| Role | Responsibilities | Logical write policy |
+| --- | --- | --- |
+| Controller | Verify repository, plan, select/delegate roles, enforce scope, coordinate gates, review, Git and report to owner | Coordination, read access and Git operations |
+| Product / UX | Requirements, journeys, mobile usability, accessibility, shared design, MUI/MD3 | Read-only planning |
+| Architecture | Domain, compatibility, storage, integrations, security and technical risk | Read-only planning |
+| Implementation | Approved production code, fixes, refactoring and authorized tests | Approved production and test code |
+| QA / Test | Plan and run regressions, failure, browser and mobile tests | Approved test code |
+| Reviewer | Review actual diff, scope, quality, architecture, data integrity, security and regressions | Read-only |
+| Documentation | Technical documents, history, decisions, tests and thesis evidence | Approved documentation only |
+
+1. Controller checks fetch, branch, revision, status, scope and acceptance criteria. It may run Product / UX and Architecture in parallel where needed.
+2. Controller delegates at depth one and runs at most three subagents concurrently. Use one production-code writer and prevent conflicting edits. Verify actual sandbox enforcement separately.
+3. QA and Reviewer may run in parallel after implementation and return reproducible evidence, findings by severity and limitations. Controller may order two automatic in-scope correction rounds. Escalate unresolved issues before another round.
+4. Documentation follows verified implementation and review, checks affected authoritative documents and records research relevance and evidence limitations.
+5. Controller checks diff, acceptance, tests, security, scope and documentation. Report READY, FIX REQUIRED, BLOCKED, REJECTED or NEEDS DECISION. A required native launch failure is BLOCKED. Report it and obtain explicit fallback approval before any substitution.
+6. In approved scope, Controller may branch, implement, test, correct, document, commit, push that branch and open a PR. Scope expansion, architecture/model/dependency changes outside approval, destructive data operations, merge and production deployment require separate owner approval. Preserve human merge control and keep auto-merge disabled on the task PR.
+
+Phone workflow covers planning, initiation, Cloud execution, monitoring, PR/CI review, corrections, approval and failure recovery. Record device and environment, unsupported steps and desktop fallback. Verify native support and settings in GF-AGENT-002A, complete static verification, then collect separate CLI, VS Code, Cloud and phone evidence using the [verification framework](GYMFLOW_AGENT_VERIFICATION.md).
+
+## Historical OP-001 baseline
+
+The preserved section below records the original logical-role workflow. Its planning sequence and operating policy are superseded by the approved target above and the [current roadmap](GYMFLOW_ROADMAP.md).
+
 Päivä: 2026-11-15 / OP-001. Lähtöbaseline: OP-000, `fbf4dfa`.
 
 ## Tarkoitus ja tila

@@ -1,6 +1,16 @@
 # GymFlow Dashboard — Master Context
 
-Last updated: 2026-11-18 — QA-OPERA-1 (BLOCKED)
+Last updated: 2026-12-02 — GF-BASE-001
+
+## GF-BASE-001 technical baseline
+
+The verified main revision is `c20a79cceca4e723c1c001749c41b1947c1a3c19`, matching GF-AUDIT-002. React 19/Vite 8, JavaScript/JSX, CSS and localStorage comprise the current stack. Current functionality includes the Today workflow, workout logging, warmups, separate duration fields, exercise imagery, saved sessions and the implemented SAFE-1–SAFE-4B protections. Program is a read-only demo display. History and Progress are partial (GF-F01 and GF-F02). Profile and guarded demo reset exist; full Settings, calendar, program editing and data portability remain planned.
+
+Local persistence is implemented. A manifest asset is present without HTML integration and service worker registration. Installation and offline startup/data behavior remain unverified. Opera remains BLOCKED in the historical environment. Repository-native agent configuration and native runtime verification are pending. CI and unified npm test are also pending.
+
+Keep generic workoutDays, individual workoutSession events including multiple per date, saved sessions as the source for History/Progress, backward compatibility, and existing persistence keys/protections. DUR-1B is current: exercise default 10 min, 5–30 min in 1-minute increments with 5/10/15/20/25/30 presets; root workout duration defaults to 45 min with 30/45/60/75/90/105/120 presets. Preserve older data missing exercise duration. The historical 5-minute step / 60-minute maximum proposal is SUPERSEDED.
+
+The approved Controller plus six-subagent target and future TypeScript/MUI local MVP precede the conditional Supabase/PostgreSQL production architecture. Use the [decision register](GYMFLOW_DECISIONS.md), [roadmap](GYMFLOW_ROADMAP.md), [findings](GYMFLOW_DECISIONS.md#gf-audit-002-findings), [verification plan](GYMFLOW_AGENT_VERIFICATION.md), [research plan](thesis/RESEARCH_PLAN.md) and [evidence index](thesis/EVIDENCE_LOG.md) for current plans. Earlier roadmap sequences below are historical and superseded by the approved roadmap.
 
 ## 1. Project
 
@@ -27,7 +37,9 @@ The product is not:
 - An Excel clone.
 - A generic workout form demo.
 
-## 2. Workflow Rule
+## 2. Historical prompt-based workflow
+
+This section records the earlier planning convention. Current task execution follows [AGENTS.md](../AGENTS.md) and the [approved workflow](GYMFLOW_AGENT_WORKFLOW.md).
 
 Toni and ChatGPT plan architecture, UX, data model and implementation steps together.
 
@@ -52,8 +64,8 @@ Standard context update rule:
 - JavaScript
 - CSS
 - localStorage
-- PWA-ready manifest
-- GitHub Pages deployment
+- Manifest asset without HTML integration
+- GitHub Pages build/deploy configuration
 - No backend in MVP
 - No login in MVP
 - No cloud sync in MVP
@@ -347,9 +359,9 @@ Still missing:
 - Exercise bank editing.
 - Add/remove/reorder workout days.
 
-## 9. Current Stable State
+## 9. Historical IMG-2D baseline
 
-Latest known stable state:
+Reported state after IMG-2D:
 - Build passed after IMG-2D.
 - Lint passed after IMG-2D.
 - Image audit passed with 0 critical errors.
@@ -460,7 +472,7 @@ Future steps must not accidentally break:
 - Bottom nav safe-area behavior.
 - Current visual token system.
 
-## 13. Earlier Recommended Next Steps (backlog; OP-000 roadmap takes precedence)
+## 13. Earlier Recommended Next Steps (historical; see current roadmap)
 
 ### EXB-1 — Expand Exercise Bank From Master Spreadsheet
 
@@ -726,7 +738,7 @@ Persistence limitation observed during source review: completeWorkout schedules 
 Workout-level TREENIN KESTO remains the session root durationMinutes, default 45 min, presets 30/45/60/75/90/105/120. Exercise-level LIIKKEEN KESTO remains activeDraft.exercises[].durationMinutes, default/fallback 10 min, presets 5/10/15/20/25/30. Missing exercise duration in old data must remain supported. Never merge workout and exercise duration into one field.
 
 Current code and DUR-1B (2026-07-28) use exercise +/- 1 minute, min 5, max 30.
-The OP-000 request specifies +/- 5 minutes, min 5, max 60. This is a documented target conflicting with the implemented baseline, not an implemented change. Resolve explicitly in a later approved functional step; TypeScript migration must preserve current behavior. Earlier IMG-2D settings remain historical evidence.
+OP-000 recorded a proposed 5-minute step and 60-minute maximum. GF-DOC-001.2 supersedes that proposal and retains DUR-1B through migration. Earlier IMG-2D settings remain historical evidence.
 
 ### Verification policy
 
@@ -923,3 +935,15 @@ Codex Cloudin Debian 13 -ympäristöstä ei löytynyt Opera-binääriä eikä pa
 SAFE-1–SAFE-4B läpäisivät 46/46 tapausta (Node 50/50 ryhmät mukaan lukien). Selainregressiot ajettiin Chromiumilla 156.0.8078.79 paikallisessa Vitessä eristetyillä testiprofiileilla. Build, lint ja whitespace-tarkistus läpäisivät. Kuva-auditointi läpäisi, 0 kriittistä virhettä ja 55 varoitusta.
 
 Avoin riski on Operan tallennus- ja monivälilehtisuojauksen toimivuus. Käytä ympäristöä, jossa on virallinen Opera-asennus, ja suorita QA-OPERA-1.1–1.8 samalla localhost- tai HTTPS-originilla ja eristetyllä Opera-profiililla. Suositeltu seuraava kehitysvaihe on **MOBILE-1C** Opera QA:n läpäisyn jälkeen.
+
+## GF-BASE-001 — Project and Research Baseline Consolidation
+
+- **Date and revision.** 2026-12-02. Audit and fetched main matched at `c20a79cceca4e723c1c001749c41b1947c1a3c19` (QA-OPERA-1). The initial clean local main `fbf4dfabf7e7ebc64d5712348fe97e291b842564` was 16 commits behind. The task branch was created from fetched main.
+- **Scope and decisions.** Documentation only. Recorded the 46 approved GF-AUDIT-002 decisions, nine audit findings, authoritative roadmap, native verification framework and preliminary thesis evidence. Aligned public feature claims, Node requirements, DUR-1B and the seven-role target workflow. App behavior remains on the original baseline.
+- **Modified.** README.md, AGENTS.md, GYMFLOW_CONTEXT.md, GYMFLOW_AGENT_WORKFLOW.md, GYMFLOW_DEVELOPMENT_LOG.md and GYMFLOW_THESIS_NOTES.md.
+- **Created.** GYMFLOW_DECISIONS.md, GYMFLOW_ROADMAP.md, GYMFLOW_AGENT_VERIFICATION.md, and thesis/RESEARCH_PLAN.md, EVIDENCE_LOG.md, METRICS.csv, SOURCES.md, AGENT_OBSERVATIONS.md and USER_TEST_PLAN.md under docs.
+- **Execution.** Approved single Codex actor in Windows PowerShell with Git and GitHub connector. Roles performed sequentially with zero launched subagents. Runtime version and timing unavailable. Controller review is self-review.
+- **Checks.** Repository preflight, static source and history inspection, documentation scope/diff/links/identifiers and research CSV validation. See delivery report for final staged checks and Git references.
+- **Application checks.** Build, lint and image audit NOT RUN for documentation-only scope. Browser/mobile QA, native runtime and participant testing NOT RUN. Historical results remain in their original entries.
+- **Remaining.** HIST-SAFE-1 and PROG-1, PWA and CI implementation, Opera verification and native-agent configuration/runtime. See [finding details](GYMFLOW_DECISIONS.md#gf-audit-002-findings).
+- **Next recommended step.** GF-AGENT-002A, current official OpenAI agent configuration verification, after owner review and approval.

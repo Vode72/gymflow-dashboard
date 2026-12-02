@@ -31,7 +31,7 @@ GymFlow ei ole sosiaalinen fitness-sovellus, kalorilaskuri, AI-valmentaja, Excel
 - `gymflow_settings`
 - `gymflow_active_draft`
 
-Master-kontekstin tallennusvirhehavainto ja duration-tavoitteen ristiriita ovat avoimia asioita. Niitä ei saa esittää korjattuina eikä korjata muun tehtävän sivussa.
+SAFE-1–SAFE-4B suojaavat luonnoksia, tallennusta, demopalautusta ja useita ikkunoita. Säilytä DUR-1B: liikkeen oletus 10 min, 5–30 min, 1 min askel, presetit 5/10/15/20/25/30. Treenin erillinen oletus 45 min, presetit 30/45/60/75/90/105/120. Vanha 5 min askel / 60 min yläraja on syrjäytetty.
 
 ## Työskentelysäännöt
 
@@ -56,3 +56,13 @@ Raportoi todelliset tulokset ja merkitykselliset varoitukset. Merkitse ajamatta 
 Päivitä jokaisen toteutusvaiheen jälkeen `docs/GYMFLOW_CONTEXT.md`: step number/name, summary, changed files, key decisions, tests, build/lint/audit results ja next recommended step. Päivitä kehityslokia ja opinnäytetyön muistiinpanoja, kun muutos liittyy niiden sisältöön. Älä poista aiempaa kehityshistoriaa.
 
 Luovuta muutokset, testievidenssi, riskit ja avoimet asiat Controller-roolin tarkistukseen ja sen jälkeen käyttäjälle. Jos testi epäonnistuu, scope ylittyy tai tietojen yhteensopivuus vaarantuu, palauta työ korjattavaksi hyväksytyn scopen sisällä tai käyttäjän päätettäväksi, jos tarvitaan uusi rajaus.
+
+## GF-BASE-001 jälkeen sovellettava työnkulku
+
+Lue ensin tämä tiedosto ja [tekninen master](docs/GYMFLOW_CONTEXT.md), sitten [päätökset](docs/GYMFLOW_DECISIONS.md), [roadmap](docs/GYMFLOW_ROADMAP.md), [työnkulku](docs/GYMFLOW_AGENT_WORKFLOW.md) ja [varmennus](docs/GYMFLOW_AGENT_VERIFICATION.md). Tarkista README, pakettimääritykset, kehitysloki, tutkimusmuistiinpanot ja tehtävän kannalta olennaiset lähteet. Varmenna origin, hae main, tarkista lähtörevisio, olemassa oleva työ ja päällekkäiset haarat/PR:t. Käytä tehtävähaaraa ja säilytä käyttäjän muutokset.
+
+Hyväksytty tavoite on Controller sekä Product / UX, Architecture, Implementation, QA / Test, Reviewer ja Documentation. Controller valitsee tehtävän roolit käyttäjän hyväksymässä rajauksessa. Käytä enintään kolmea rinnakkaista aliagenttia, delegointisyvyyttä yksi, yhtä tuotantokoodin kirjoittajaa ja kahta automaattista korjauskierrosta. Loogiset oikeudet ja toteutuneet sandbox-oikeudet varmennetaan erikseen. Natiivimääritykset ja runtime ovat vielä varmentamatta. Jos vaadittu natiiviagentti ei käynnisty, tila on BLOCKED. Hiljainen korvaaminen on kielletty. GF-BASE-001:n yhden toimijan poikkeus koskee vain tätä tehtävää.
+
+Pyydä omistajan hyväksyntä scopen laajentamiseen, hyväksymättömiin arkkitehtuuri-, datamalli- ja riippuvuusmuutoksiin, tuhoaviin dataoperaatioihin, mergeen ja tuotantoonvientiin. Controller voi hyväksytyssä tehtävässä luoda haaran, tarkistaa, commitoida, pushata tehtävähaaran ja avata PR:n. Älä force-pushaa, kirjoita jaettua historiaa uusiksi tai pushaa suoraan mainiin. Säilytä omistajan merge-päätös.
+
+Kirjaa toteutunut ympäristö, natiiviagenttien käynnistykset, testit ja rajoitteet. Erota historiallinen raportti, nykyinen varmennus ja suunnitelma. Ilmoita ajamatta jätetyt tarkistukset. Suunniteltu CI ja unified npm test eivät ole nykyisiä komentoja. Päivitä dokumentit niiden omistajuuden mukaan ja arvioi tutkimusrelevanssi jokaisessa olennaisessa tehtävässä. Jätä tuntemattomat mittarit tyhjiksi, merkitse itsekatselmointi ja käytä synteettistä testidataa. Pidä tunnukset, salaisuudet, tunnistettavat käyttäjätiedot ja luottamuksellinen tutkimusaineisto poissa reposta.

@@ -100,7 +100,7 @@ MOBILE-0 (Cloud-yhteyden ja ohjeiden lukemisen smoke test) ja MOBILE-1 (ensimmä
 
 Mahdolliset aika-, laatu- tai tehokkuusmittarit määritellään ennen mittaamista. OP-001 ei tuota keksittyjä mittareita tai tutkimushavaintoja. Säilytä myös epäonnistuneet kokeet ja menetelmän rajat aineistossa. Tallennusvirheen ja duration-tavoitteen aiemmat havainnot jäävät avoimiksi; dokumentointi ei ole niiden korjaus.
 
-Seuraavaksi käyttäjän OP-001-tarkistus, sen jälkeen työnkulun validointitestit. Tuotearkkitehtuurin hyväksytty järjestys säilyy: OP-000 → OP-001 → TS-0…TS-4 → OP-002 → ARCH-1 → AUTH-x → GARMIN-x. Tässä vaiheessa ei aloitettu seuraavan vaiheen toteutusta.
+OP-001:n aikainen suunnitelma oli käyttäjän tarkistus ja työnkulun validointitestit. Historiallinen järjestys (syrjäytetty [nykyisellä roadmapilla](GYMFLOW_ROADMAP.md)): OP-000 → OP-001 → TS-0…TS-4 → OP-002 → ARCH-1 → AUTH-x → GARMIN-x. Tässä vaiheessa ei aloitettu seuraavan vaiheen toteutusta.
 
 ## MOBILE-1A — Puhelinohjatun kehityksen havaintoaineisto
 
@@ -109,3 +109,22 @@ Seuraavaksi käyttäjän OP-001-tarkistus, sen jälkeen työnkulun validointites
 **Havaittu Cloud-osuus.** Codex varmisti kohderepon ja revision, luki repo-ohjeet sekä valmisteli ja tarkisti kolmen Markdown-tiedoston muutoksen. Yksi toimija hoiti toteutuksen ja Controller-itsearvion. Lähtötila, lähteet ja tarkistustulokset on kirjattu [kehityslokiin](GYMFLOW_DEVELOPMENT_LOG.md#mobile-1a--mobile-0-dokumentointi-ja-cloud-työnkulun-tarkistus).
 
 **Aineiston rajat.** Käytettyä puhelinta, selainta, puhelimella tehtyjä toimia ja käyttäjän katselmointikokemusta ei voitu todentaa. MOBILE-0:n erillinen tulos jäi varmentamatta. Sovelluksen manuaalista mobiili-QA:ta ei tehty. Cloud-osuudesta voidaan arvioida rajatun dokumentaatiotehtävän käsittelyä. Puhelinohjauksen kattavuus, työnkulun käytettävyys ja agentin itsenäisyyden aste vaativat erillistä havaintoaineistoa.
+
+## GF-BASE-001 — Nykyinen alustava tutkimuslinja
+
+**Alustava työnimi.** Agenttiavusteinen mobile-first-sovelluskehitys – suunnittelu, toteutus ja arviointi, Case GymFlow Dashboard.
+
+GymFlow on konkreettinen kehitys- ja arviointikohde. Tutkimuksen painopiste on hallitussa agenttiavusteisessa työssä. Alustava menetelmä on toiminnallinen, tapaustutkimukseen painottuva kehittäminen. Lopullinen otsikko, laajuus ja menetelmä odottavat ohjaajan ja oppilaitoksen ohjausta.
+
+- **Pääkysymys.** Miten agenttiavusteista ohjelmistokehitystä voidaan hyödyntää hallitusti mobile-first-sovelluksen kehittämisessä?
+- **TK1.** Miten erikoistuneiden tekoälyagenttien vastuut, delegointi ja ihmisen hyväksyntäportit voidaan järjestää ohjelmistokehitysprojektissa?
+- **TK2.** Miten automaattinen testaus, agenttikatselmointi ja CI/CD tukevat ohjelmiston laadun ja kehitystyön hallintaa?
+- **TK3.** Mitkä ohjelmistokehitysprosessin tehtävät voidaan suorittaa ja hyväksyä puhelimella, ja millaisia rajoitteita toimintamalliin liittyy?
+
+Controller ja kuusi erikoistunutta agenttia ovat hyväksytty tavoite. Hallittuun automaatioon kuuluvat rajattu delegointi, rinnakkaisuus, riippumaton Reviewer-rooli, korjauskierrokset ja ihmisen hyväksyntäportit. Staattinen, runtime- ja työnkulkuvarmennus tehdään erikseen. Tässä tehtävässä yksi Codex-toimija hoiti loogiset tehtävät peräkkäin. Käynnistettyjä natiivialiagentteja oli nolla. Itsekatselmoinnin, ympäristön ja puuttuvien mittausten rajat kirjataan.
+
+Puhelinohjauksesta kerätään TODENNETUT laite- ja ympäristökohtaiset tehtävät, PR/CI-tarkistukset, päätökset, virheet ja työpöydälle siirtyminen. Ajettu testaus sekä CI- ja katselmointievidenssi ovat laadunarvioinnin erillisiä lähteitä. SAFE-1, SAFE-2, SAFE-3, SAFE-4A ja SAFE-4B toteutettiin. Historiallinen regressiokooste on 46/46 yksittäistä tapausta ja Node-ajon 50/50 ryhmät mukaan lukien. SAFE-4B:n Chrome-, Edge-, Firefox ESR- ja Chromium-havainnot säilyvät erillään estetystä Opera-testauksesta. Historialliset sessiot ja tilastolaskennan valintasäännöt jäävät avoimiksi GF-F01/GF-F02:ssa. Katso [kehitysloki](GYMFLOW_DEVELOPMENT_LOG.md) ja [evidenssiloki](thesis/EVIDENCE_LOG.md).
+
+DUR-1B:n 1 minuutin askel, 5–30 minuutin väli ja 10 minuutin oletus pysyvät käytössä. Aiempi 5 minuutin askel ja 60 minuutin yläraja on syrjäytetty päätöksellä GF-DOC-001.2. Aiemmat tutkimussuunnitelmat säilyvät historiallisina.
+
+[Alustava tutkimussuunnitelma](thesis/RESEARCH_PLAN.md) kuvaa rajauksen ja mittaukset. [Mittarit](thesis/METRICS.csv), [lähderekisteri](thesis/SOURCES.md), [agenttihavainnot](thesis/AGENT_OBSERVATIONS.md) ja [käytettävyystestisuunnitelma](thesis/USER_TEST_PLAN.md) täydentävät sitä. Lähteiden päiväykset, versiot ja käyttö dokumentoidaan todennetusti, ja akateemista lähdeaineistoa täydennetään myöhemmin. Suunnitteluauditointi, historialliset testit ja yksittäinen dokumentaatiotehtävä eivät osoita tuottavuusparannusta, vähäisempiä virheitä, natiivin työnkulun toimivuutta tai käyttäjätutkimuksen tuloksia.

@@ -1,6 +1,6 @@
 # GymFlow — Kehitysloki
 
-Päivitetty 2026-11-18. Tekninen master: [GYMFLOW_CONTEXT.md](GYMFLOW_CONTEXT.md). Opinnäytetyön aineisto: [GYMFLOW_THESIS_NOTES.md](GYMFLOW_THESIS_NOTES.md).
+Päivitetty 2026-12-02 (GF-BASE-001). Tekninen master: [GYMFLOW_CONTEXT.md](GYMFLOW_CONTEXT.md). Opinnäytetyön aineisto: [GYMFLOW_THESIS_NOTES.md](GYMFLOW_THESIS_NOTES.md).
 
 ## Dokumentointiperiaate
 
@@ -369,3 +369,15 @@ Codex Cloud, Debian GNU/Linux 13, Node 24.22.1 ja npm 11.9.0. Paikallinen Vite p
 | `git diff --check` | Exit 0. |
 
 Opera-yhteensopivuus jää avoimeksi kaikissa kahdeksassa tapauksessa. Jatka ympäristössä, jossa on virallinen Opera-binääri. Varmista versio ja selainrajapinnat ja aja 1.1–1.8 samalla localhost- tai HTTPS-originilla eristetyssä Opera-profiilissa. Suositeltu seuraava kehitysvaihe on **MOBILE-1C** Opera QA:n läpäisyn jälkeen.
+
+## GF-BASE-001 — Project and Research Baseline Consolidation
+
+- **Date and revision.** 2026-12-02. Audit and fetched main matched at `c20a79cceca4e723c1c001749c41b1947c1a3c19` (QA-OPERA-1). The initial clean local main `fbf4dfabf7e7ebc64d5712348fe97e291b842564` was 16 commits behind. The task branch was created from fetched main.
+- **Scope and decisions.** Documentation only. Recorded the 46 approved GF-AUDIT-002 decisions, nine audit findings, authoritative roadmap, native verification framework and preliminary thesis evidence. Aligned public feature claims, Node requirements, DUR-1B and the seven-role target workflow. App behavior remains on the original baseline.
+- **Modified.** README.md, AGENTS.md, GYMFLOW_CONTEXT.md, GYMFLOW_AGENT_WORKFLOW.md, GYMFLOW_DEVELOPMENT_LOG.md and GYMFLOW_THESIS_NOTES.md.
+- **Created.** GYMFLOW_DECISIONS.md, GYMFLOW_ROADMAP.md, GYMFLOW_AGENT_VERIFICATION.md, and thesis/RESEARCH_PLAN.md, EVIDENCE_LOG.md, METRICS.csv, SOURCES.md, AGENT_OBSERVATIONS.md and USER_TEST_PLAN.md under docs.
+- **Execution.** Approved single Codex actor in Windows PowerShell with Git and GitHub connector. Roles performed sequentially with zero launched subagents. Runtime version and timing unavailable. Controller review is self-review.
+- **Checks.** Repository preflight, static source and history inspection, documentation scope/diff/links/identifiers and research CSV validation. See delivery report for final staged checks and Git references.
+- **Application checks.** Build, lint and image audit NOT RUN for documentation-only scope. Browser/mobile QA, native runtime and participant testing NOT RUN. Historical results remain in their original entries.
+- **Remaining.** HIST-SAFE-1 and PROG-1, PWA and CI implementation, Opera verification and native-agent configuration/runtime. See [finding details](GYMFLOW_DECISIONS.md#gf-audit-002-findings).
+- **Next recommended step.** GF-AGENT-002A, current official OpenAI agent configuration verification, after owner review and approval.

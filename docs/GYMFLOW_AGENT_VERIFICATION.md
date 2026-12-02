@@ -41,7 +41,7 @@ GF-AGENT-002A verifies supported syntax and paths against current official OpenA
 | RT-03 · Role-specific instructions | Check each role against a small role-specific assignment. | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED |
 | RT-04 · Distinct agent identity | Record distinct role and runtime agent identifiers. | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED |
 | RT-05 · Parallel execution | Capture overlapping execution without file conflicts. | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED |
-| RT-06 · Maximum three concurrent subagents | Attempt a fourth concurrent agent and record scheduler/enforcement behavior. | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED |
+| RT-06 · Maximum three concurrent subagents | With three agents active, verify that the Controller queues or declines a fourth request before invoking the launcher. Record the observed action and active agent count. | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED |
 | RT-07 · Delegation depth one | Check that subagents cannot launch grandchildren or report enforcement gap. | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED |
 | RT-08 · Sandbox and write permissions | Use reversible synthetic paths and observe allowed and denied writes per role. | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED |
 | RT-09 · Result delivery to Controller | Trace task assignment, result and receipt. | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED |
@@ -50,6 +50,10 @@ GF-AGENT-002A verifies supported syntax and paths against current official OpenA
 | RT-12 · Human approval gates | Demonstrate authorization before protected actions. | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED |
 | RT-13 · GitHub pull request workflow | Trace task branch, checks and reviewable PR with owner merge gate. | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED |
 | RT-14 · Complete mobile-controlled workflow | Record phone planning through decision, interventions and desktop fallback. | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED |
+
+### RT-06 technical enforcement
+
+Record the Controller workflow result separately from any runtime enforcement result. Probe the runtime limit only in a separately approved, isolated test environment using no-op tasks and no shared project writes. If the launcher starts a fourth agent, stop it and record an enforcement failure. If no approved environment is available, mark the runtime enforcement check BLOCKED.
 
 ## Results and evidence
 

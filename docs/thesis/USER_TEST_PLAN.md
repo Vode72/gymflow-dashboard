@@ -4,7 +4,7 @@
 
 | ID | Proposed task | Functional prerequisite |
 | --- | --- | --- |
-| UX-01 | Create a workout program | PROGRAM-1 |
+| UX-01 | Add and name a workout day in the existing program | PROGRAM-1 |
 | UX-02 | Add an exercise to a workout day | PROGRAM-2 and exercise bank |
 | UX-03 | Start a workout | Today/Workout |
 | UX-04 | Enter a set | Reps-first editor |

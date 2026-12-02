@@ -14,7 +14,7 @@ The approved Controller plus six-subagent target and future TypeScript/MUI local
 
 ## 1. Project
 
-GymFlow Dashboard is a React + Vite + PWA-ready, mobile-first workout diary and training dashboard.
+GymFlow Dashboard is a mobile-first workout diary and training dashboard built with React and Vite. It stores workout data locally in the browser. PWA installation and offline startup remain planned and require verification.
 
 Product direction:
 - Fast to use at the gym.

@@ -45,18 +45,18 @@ These tables are the development backlog. GF-AGENT-001 implements the five-speci
 
 | Task | Status | Priority | Prerequisite | Objective | Acceptance |
 | --- | --- | --- | --- | --- | --- |
-| GF-AGENT-001 | IN REVIEW | — | GF-BASE-001 | Introduce the Project Manager / Controller and five specialist roles | Configuration, procedures, functional role probes and independent QA/review |
-| GF-AGENT-002A | FOLLOW-UP | — | GF-AGENT-001 | Verify supported settings against official OpenAI documentation for each native client | Supported settings and environment prerequisites recorded |
+| GF-AGENT-001 | MERGED | PR #10 | GF-BASE-001 | Introduce the Project Manager / Controller and five specialist roles | Merged at `fd3d30a76599e91ebcf231cadf7436ece21ba2b8` |
+| GF-AGENT-002A | PARTIAL | — | GF-AGENT-001 | Verify supported settings against official OpenAI documentation for each native client | Official sources checked and static configuration PASS. Client and version support claims remain limited to the cited evidence. |
 | GF-AGENT-002B | CONFIGURED | — | GF-AGENT-001 | Register five specialist definitions | Five role paths mapped; native loading tracked under GF-AGENT-003A–C |
 | GF-AGENT-002C | DOCUMENTED | — | GF-AGENT-001 | Define instructions and permission policy | Logical permissions recorded; technical enforcement tracked separately |
 | GF-AGENT-002D | STATIC CHECKED | — | GF-AGENT-002B–C | Validate the registry and role definitions | TOML, paths and role instructions checked |
-| GF-AGENT-003A | PLANNED | — | GF-AGENT-002A, GF-AGENT-002D | Local Codex CLI runtime verification | CLI RT evidence recorded without changing project trust |
+| GF-AGENT-003A | PARTIAL | — | GF-AGENT-002A, GF-AGENT-002D | Local Codex CLI runtime verification | LOCAL_NATIVE functional PASS 5/5. Exact runtime attribution PARTIAL. Original separate CLI probe blocked by project trust. R4 review and owner Git verification gate document acceptance. |
 | GF-AGENT-003B | PLANNED | — | GF-AGENT-002A, GF-AGENT-002D | VS Code runtime verification | Extension RT evidence recorded |
 | GF-AGENT-003C | FOLLOW-UP | — | GF-AGENT-002D | Codex Cloud runtime verification | Cloud delegation evidence and remaining native/runtime limits recorded separately |
 | GF-AGENT-003D | PLANNED | — | Static and applicable runtime evidence | First bounded native-agent workflow | Real handoffs, correction limits and PR demonstrated |
 | GF-AGENT-003E | PLANNED | — | GF-AGENT-003C–D | Complete mobile-controlled workflow | Phone actions and desktop dependencies evidenced |
 
-Recommended next task after Product Owner review is GF-AGENT-003A. Confirm local client support from GF-AGENT-002A as part of its preflight. See the [verification matrix](GYMFLOW_AGENT_VERIFICATION.md#environment-matrix).
+Complete the GF-AGENT-003A-R4 review and owner Git verification before considering GF-AGENT-003B for separate authorization. Carry exact runtime attribution into later environment verification. GF-AGENT-003C–003E retain their Cloud, bounded native workflow and mobile-controlled workflow objectives. See the [R1–R4 evidence](GYMFLOW_AGENT_VERIFICATION.md#gf-agent-003a-r1r4-local-main-session-evidence).
 
 ## Phase 3 — Quality and Safety Foundation
 

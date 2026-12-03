@@ -1,6 +1,21 @@
 # GymFlow Dashboard — Master Context
 
-Last updated: 2026-12-03 — GF-AGENT-001
+Last updated: 2026-12-03 — GF-AGENT-003A-R4
+
+## GF-AGENT-003A-R4 — Documentation and final review
+
+- **Current result.** Static configuration PASS, five project roles registered and GF-AGENT-002A official support PARTIAL. The historical CLOUD_DELEGATED PASS 5/5 remains separate from LOCAL_NATIVE functional PASS 5/5 in R1–R2. The exact main-session and delegation runtime version remains PARTIAL. The separate PowerShell CLI `0.172.0` probe was blocked by project trust. The command environment, runner and observed app-server each reported `0.167.0`. These version observations have no verified link to the current session's delegation. [Evidence and role IDs](GYMFLOW_AGENT_VERIFICATION.md#gf-agent-003a-r1r4-local-main-session-evidence)
+- **R3 Git decision.** Ownership diagnostics PASS. The Windows owner and sandbox command identity differ, and the available `safe.directory` values fail to match the current root in Git for Windows `2.43.0.windows.1`. The approved interim workflow uses the owner's ordinary PowerShell for Git checks and separately authorized publications. The R3 file hashes matched the four preserved documents. Git settings and permissions were left as found.
+- **R4 scope and checks.** Documentation only, class S. The four files are this master, the [verification record](GYMFLOW_AGENT_VERIFICATION.md), the [roadmap](GYMFLOW_ROADMAP.md) and the [development log](GYMFLOW_DEVELOPMENT_LOG.md#gf-agent-003a-r4--documentation-and-final-review). Product Owner supplied the pre-edit Git checks. Controller directly confirmed the task branch, base revision and baseline file hashes. Native Documentation `/root/r4_documentation` is the sole writer. Independent QA and Reviewer check the frozen files after documentation. Final repository status, diff and whitespace verification remain due in the owner's PowerShell. Build, lint, image audit and application regressions are NOT RUN because the scope is documentation only.
+- **Next step.** GF-AGENT-003A remains PARTIAL overall. Complete the R4 review and owner Git gate, then take up the separately authorized GF-AGENT-003B VS Code verification. Carry exact runtime attribution into later environment verification. GF-AGENT-003C–003E remain follow-ups.
+
+## GF-AGENT-002A + GF-AGENT-003A initial local verification (historical)
+
+The verified `origin/main` baseline is `fd3d30a76599e91ebcf231cadf7436ece21ba2b8`, the merge revision of [PR #10](https://github.com/Vode72/gymflow-dashboard/pull/10). The Windows PowerShell environment resolved local Codex CLI `0.172.0`. The Controller performed preflight, official-source and static checks. TOML parsing and five registry paths passed. The CLI Planner probe skipped project configuration because the process treated the project as untrusted. No native role was verified.
+
+The documentation changes cover this context, the [verification record](GYMFLOW_AGENT_VERIFICATION.md#gf-agent-002a--gf-agent-003a-local-windows-evidence), [roadmap](GYMFLOW_ROADMAP.md) and [development log](GYMFLOW_DEVELOPMENT_LOG.md#gf-agent-002a--gf-agent-003a--local-native-verification). Build, lint, image audit and application regressions are NOT RUN because the changes are documentation only. Independent QA and Reviewer checks are NOT RUN.
+
+Resume GF-AGENT-003A in a local CLI session that already recognizes project trust. Confirm the effective configuration and native Planner launch before testing the other four roles. GF-AGENT-003B follows successful CLI verification.
 
 ## GF-AGENT-001 project management foundation
 

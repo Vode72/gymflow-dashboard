@@ -27,35 +27,36 @@ Historical evidence comes from the [development log](GYMFLOW_DEVELOPMENT_LOG.md)
 
 **Prerequisites.** Verified Phase 0 baseline and owner approval.
 
-Documentation only. GF-BASE-001 groups all five steps under the single-actor exception.
+Documentation only. GF-BASE-001 grouped all five steps under the single-actor exception and merged in [PR #9](https://github.com/Vode72/gymflow-dashboard/pull/9) at `8428b28dd3f127d92e2a405cb859144f3e33e1aa`.
 
 | Task | Status | Priority | Prerequisite | Objective | Acceptance |
 | --- | --- | --- | --- | --- | --- |
-| GF-BASE-001A | Current task | — | GF-AUDIT-002 | Approved decision register | 46 unique approved decisions and findings traced |
-| GF-BASE-001B | Current task | — | GF-BASE-001A | Documentation alignment | README and instructions match source and DUR-1B |
-| GF-BASE-001C | Current task | — | GF-BASE-001A | Roadmap consolidation | Complete sequence and gates mapped |
-| GF-BASE-001D | Current task | — | GF-BASE-001A | Thesis evidence foundation | Six research files and evidence limits recorded |
-| GF-BASE-001E | Current task | — | GF-BASE-001A–D | Consistency review | Allowlist, links, IDs, CSV and staged diff validated |
+| GF-BASE-001A | MERGED | — | GF-AUDIT-002 | Approved decision register | 46 unique approved decisions and findings traced |
+| GF-BASE-001B | MERGED | — | GF-BASE-001A | Documentation alignment | README and instructions match source and DUR-1B |
+| GF-BASE-001C | MERGED | — | GF-BASE-001A | Roadmap consolidation | Complete sequence and gates mapped |
+| GF-BASE-001D | MERGED | — | GF-BASE-001A | Thesis evidence foundation | Six research files and evidence limits recorded |
+| GF-BASE-001E | MERGED | — | GF-BASE-001A–D | Consistency review | Allowlist, links, IDs, CSV and staged diff validated |
 
-## Phase 2 — Native Agent Foundation
+## Phase 2 — Agent and Project Management Foundation
 
 **Prerequisites.** GF-BASE-001.
 
-Static evidence precedes runtime; environment results are independent. Proposed paths in verification framework.
+These tables are the development backlog. GF-AGENT-001 implements the five-specialist workflow. Static, native runtime and Cloud delegation evidence are independent. Remaining Phase 2 checks precede the existing Phase 3 gates.
 
 | Task | Status | Priority | Prerequisite | Objective | Acceptance |
 | --- | --- | --- | --- | --- | --- |
-| GF-AGENT-002A | PLANNED | — | GF-BASE-001 | Verify official OpenAI documentation | Supported settings and environments sourced |
-| GF-AGENT-002B | PLANNED | — | GF-AGENT-002A | Configure Controller and six subagents | Six distinct role definitions load |
-| GF-AGENT-002C | PLANNED | — | GF-AGENT-002A–B | Define instructions and permission policy | Roles, sandbox and approval policy mapped |
-| GF-AGENT-002D | PLANNED | — | GF-AGENT-002B–C | Static verification | Configuration and role definitions inspected |
-| GF-AGENT-003A | PLANNED | — | GF-AGENT-002D | Local Codex CLI runtime verification | CLI RT evidence recorded |
-| GF-AGENT-003B | PLANNED | — | GF-AGENT-002D | VS Code runtime verification | Extension RT evidence recorded |
-| GF-AGENT-003C | PLANNED | — | GF-AGENT-002D | Codex Cloud runtime verification | Cloud RT evidence and limitations recorded |
+| GF-AGENT-001 | IN REVIEW | — | GF-BASE-001 | Introduce the Project Manager / Controller and five specialist roles | Configuration, procedures, functional role probes and independent QA/review |
+| GF-AGENT-002A | FOLLOW-UP | — | GF-AGENT-001 | Verify supported settings against official OpenAI documentation for each native client | Supported settings and environment prerequisites recorded |
+| GF-AGENT-002B | CONFIGURED | — | GF-AGENT-001 | Register five specialist definitions | Five role paths mapped; native loading tracked under GF-AGENT-003A–C |
+| GF-AGENT-002C | DOCUMENTED | — | GF-AGENT-001 | Define instructions and permission policy | Logical permissions recorded; technical enforcement tracked separately |
+| GF-AGENT-002D | STATIC CHECKED | — | GF-AGENT-002B–C | Validate the registry and role definitions | TOML, paths and role instructions checked |
+| GF-AGENT-003A | PLANNED | — | GF-AGENT-002A, GF-AGENT-002D | Local Codex CLI runtime verification | CLI RT evidence recorded without changing project trust |
+| GF-AGENT-003B | PLANNED | — | GF-AGENT-002A, GF-AGENT-002D | VS Code runtime verification | Extension RT evidence recorded |
+| GF-AGENT-003C | FOLLOW-UP | — | GF-AGENT-002D | Codex Cloud runtime verification | Cloud delegation evidence and remaining native/runtime limits recorded separately |
 | GF-AGENT-003D | PLANNED | — | Static and applicable runtime evidence | First bounded native-agent workflow | Real handoffs, correction limits and PR demonstrated |
 | GF-AGENT-003E | PLANNED | — | GF-AGENT-003C–D | Complete mobile-controlled workflow | Phone actions and desktop dependencies evidenced |
 
-[Proposed native configuration paths](GYMFLOW_AGENT_VERIFICATION.md#planned-configuration) require official documentation verification during GF-AGENT-002A.
+Recommended next task after Product Owner review is GF-AGENT-003A. Confirm local client support from GF-AGENT-002A as part of its preflight. See the [verification matrix](GYMFLOW_AGENT_VERIFICATION.md#environment-matrix).
 
 ## Phase 3 — Quality and Safety Foundation
 

@@ -1,0 +1,19 @@
+[agents.planner]
+description = "GymFlow: suunnittelu, riippuvuudet ja riskit; vain luku."
+config_file = "agents/planner.toml"
+
+[agents.implementer]
+description = "GymFlow: hyväksytyn suunnitelman rajattu toteutus ja testit."
+config_file = "agents/implementer.toml"
+
+[agents.qa]
+description = "GymFlow: hyväksymiskriteerien ja todellisten testitulosten tarkistus."
+config_file = "agents/qa.toml"
+
+[agents.reviewer]
+description = "GymFlow: riippumaton laadun, rajauksen ja riskien katselmointi."
+config_file = "agents/reviewer.toml"
+
+[agents.documentation]
+description = "GymFlow: toteutuneiden muutosten ja tarkistusten dokumentointi."
+config_file = "agents/documentation.toml"

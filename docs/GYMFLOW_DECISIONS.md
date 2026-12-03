@@ -1,8 +1,14 @@
 # GymFlow approved decisions
 
-GF-AUDIT-002 · approval date **2026-12-02** for every entry. The decision status records owner approval. Implementation status is assessed separately against the [technical baseline](GYMFLOW_CONTEXT.md) and [roadmap](GYMFLOW_ROADMAP.md). OP-000 and OP-001 remain historical records in the [development log](GYMFLOW_DEVELOPMENT_LOG.md).
+GF-AUDIT-002 · approval date **2026-12-02** for the original GF-AUDIT-002 entries. The decision status records owner approval. Implementation status is assessed separately against the [technical baseline](GYMFLOW_CONTEXT.md) and [roadmap](GYMFLOW_ROADMAP.md). OP-000 and OP-001 remain historical records in the [development log](GYMFLOW_DEVELOPMENT_LOG.md).
 
 ## Agent-assisted development
+
+### GF-AGENT-001 — Current applicability
+
+The Product Owner authorized the five-role operating model on 2026-12-03. It updates the six-specialist inventory recorded in GF-AGENT-001.1 and GF-ROADMAP-001.2. Product and UX preparation and architecture advice belong to the Product & Architecture Advisor, with repository-specific work planning assigned to `planner`. The Codex main session remains responsible for coordination and the Product Owner retains acceptance and merge authority.
+
+For GF-AGENT-001.2, the current [workflow](GYMFLOW_AGENT_WORKFLOW.md) defines S/M/L, one shared-tree writer, approval gates, and the authorized `LOCAL_NATIVE` and `CLOUD_DELEGATED` execution models. The existing caps of three concurrent subagents, delegation depth one and two automatic correction rounds apply. GF-AGENT-001.3 continues to require separate static, native runtime and workflow evidence. The [verification guide](GYMFLOW_AGENT_VERIFICATION.md) records where each form of evidence applies. The original decision entries remain below with their approval context.
 
 ### GF-AGENT-001.1 — Agent organization
 

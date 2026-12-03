@@ -51,4 +51,6 @@ The repository has a web manifest and icon assets. The HTML does not link the ma
 
 ## Documentation
 
-[Roadmap](docs/GYMFLOW_ROADMAP.md) · [Approved decisions](docs/GYMFLOW_DECISIONS.md) · [Technical context](docs/GYMFLOW_CONTEXT.md) · [Repository instructions](AGENTS.md) · [Agent workflow](docs/GYMFLOW_AGENT_WORKFLOW.md) · [Verification plan](docs/GYMFLOW_AGENT_VERIFICATION.md) · [Development log](docs/GYMFLOW_DEVELOPMENT_LOG.md) · [Thesis notes](docs/GYMFLOW_THESIS_NOTES.md) · [Research plan](docs/thesis/RESEARCH_PLAN.md)
+The Codex main session coordinates development as Project Manager / Controller. See the [agent workflow](docs/GYMFLOW_AGENT_WORKFLOW.md) for role responsibilities and acceptance gates and the [roadmap and backlog](docs/GYMFLOW_ROADMAP.md) for development priorities.
+
+[Approved decisions](docs/GYMFLOW_DECISIONS.md) · [Technical context](docs/GYMFLOW_CONTEXT.md) · [Repository instructions](AGENTS.md) · [Verification plan](docs/GYMFLOW_AGENT_VERIFICATION.md) · [Development log](docs/GYMFLOW_DEVELOPMENT_LOG.md) · [Thesis notes](docs/GYMFLOW_THESIS_NOTES.md) · [Research plan](docs/thesis/RESEARCH_PLAN.md)

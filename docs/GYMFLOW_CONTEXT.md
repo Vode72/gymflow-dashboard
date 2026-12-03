@@ -1,8 +1,17 @@
 # GymFlow Dashboard — Master Context
 
-Last updated: 2026-12-02 — GF-BASE-001
+Last updated: 2026-12-03 — GF-AGENT-001
 
-## GF-BASE-001 technical baseline
+## GF-AGENT-001 project management foundation
+
+The Product Owner approves product decisions and merges. ChatGPT advises on product and architecture. The Codex main session is the permanent Project Manager / Controller and coordinates five specialists: `planner`, `implementer`, `qa`, `reviewer` and `documentation`. The [workflow](GYMFLOW_AGENT_WORKFLOW.md) defines risk-based S/M/L classification, authority, execution models and acceptance gates. The [roadmap](GYMFLOW_ROADMAP.md) also serves as the backlog.
+
+- **Scope and baseline.** Class L, starting from the merged GF-BASE-001 revision `8428b28dd3f127d92e2a405cb859144f3e33e1aa`. Changes cover the [project registry](../.codex/config.toml), five role definitions, [AGENTS.md](../AGENTS.md), workflow, context, verification, roadmap, decision applicability, development log and README.
+- **Application baseline.** React and Vite with JavaScript/JSX, CSS and browser localStorage. MUI and Material Design 3–style theming are planned. Mobile-first and offline-first guide development. PWA installation and offline startup still require implementation and verification. Generic workout days, multiple sessions on one date, draft safeguards, completed-session storage and history compatibility retain their approved requirements.
+- **Checks.** Implementer checked TOML, whitespace and Markdown. Cloud role evidence and its limits are tracked in the [verification guide](GYMFLOW_AGENT_VERIFICATION.md) and [development log](GYMFLOW_DEVELOPMENT_LOG.md#gf-agent-001--agent--project-management-foundation). Application build, lint, image audit, regression and browser checks are NOT RUN because the diff covers agent configuration and documentation. Windows native role loading is NOT RUN – LOCAL ONLY.
+- **Next recommended step.** GF-AGENT-003A, local Codex CLI verification, after Product Owner review.
+
+## GF-BASE-001 technical baseline (historical)
 
 The verified main revision is `c20a79cceca4e723c1c001749c41b1947c1a3c19`, matching GF-AUDIT-002. React 19/Vite 8, JavaScript/JSX, CSS and localStorage comprise the current stack. Current functionality includes the Today workflow, workout logging, warmups, separate duration fields, exercise imagery, saved sessions and the implemented SAFE-1–SAFE-4B protections. Program is a read-only demo display. History and Progress are partial (GF-F01 and GF-F02). Profile and guarded demo reset exist; full Settings, calendar, program editing and data portability remain planned.
 

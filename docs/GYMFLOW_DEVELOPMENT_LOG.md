@@ -1,6 +1,6 @@
 # GymFlow — Kehitysloki
 
-Päivitetty 2026-12-02 (GF-BASE-001). Tekninen master: [GYMFLOW_CONTEXT.md](GYMFLOW_CONTEXT.md). Opinnäytetyön aineisto: [GYMFLOW_THESIS_NOTES.md](GYMFLOW_THESIS_NOTES.md).
+Päivitetty 2026-12-03 (GF-AGENT-001). Tekninen master: [GYMFLOW_CONTEXT.md](GYMFLOW_CONTEXT.md). Opinnäytetyön aineisto: [GYMFLOW_THESIS_NOTES.md](GYMFLOW_THESIS_NOTES.md).
 
 ## Dokumentointiperiaate
 
@@ -381,3 +381,12 @@ Opera-yhteensopivuus jää avoimeksi kaikissa kahdeksassa tapauksessa. Jatka ymp
 - **Application checks.** Build, lint and image audit NOT RUN for documentation-only scope. Browser/mobile QA, native runtime and participant testing NOT RUN. Historical results remain in their original entries.
 - **Remaining.** HIST-SAFE-1 and PROG-1, PWA and CI implementation, Opera verification and native-agent configuration/runtime. See [finding details](GYMFLOW_DECISIONS.md#gf-audit-002-findings).
 - **Next recommended step.** GF-AGENT-002A, current official OpenAI agent configuration verification, after owner review and approval.
+
+## GF-AGENT-001 — Agent & Project Management Foundation
+
+- **Lähtötila ja toteutus.** 2026-12-03. Puhdas Cloud-työpuu vastasi GitHubin `main`-revisiota `8428b28dd3f127d92e2a405cb859144f3e33e1aa`. [GF-BASE-001:n PR #9](https://github.com/Vode72/gymflow-dashboard/pull/9) oli yhdistetty. Luokka L, sillä tehtävä muuttaa koko kehitystyönkulun. Sovellus ja hyväksytyt tuotepäätökset ovat alkuperäisellä lähtötasolla.
+- **Viite.** MealFlown MF-AGENT-009 ja MF-AGENT-010 antoivat mallin erilliselle Cloud-todennukselle, Project Manager / Controller -vastuulle, viidelle erikoistuneelle roolille, S/M/L-luokitukselle ja hyväksymisporteille. Sovelluskohtaiset ratkaisut kuuluvat omiin projekteihinsa.
+- **Ympäristö ja roolit.** Codex Cloud Linux, `codex-cli 0.172.0-alpha.2`, `CLOUD_DELEGATED`. `/root/planner` tunnisti viisi polkua ja laati rajatun suunnitelman. `/root/implementer` rajasi tiedostot lukutehtävässä ja kirjoitti myöhemmin omalla kirjoitusvuorollaan rekisterin, viisi roolia, AGENTS.md:n ja työnkulun. Implementerin TOML-, whitespace- ja Pandoc-tarkistukset läpäistiin. `/root/qa` tunnisti todelliset build-, lint-, image audit- ja regressiokomennot ja varmisti AC09:n roolipolut. `/root/documentation` tunnisti oikeat dokumenttikohteet lukutehtävässä ja päivitti ne erillisellä kirjoitusvuorolla. `/root/reviewer` katselmoi rajatun TOML-diffin ja varmisti kuvaukset, polut, ohjeet ja roolirajat ilman korjauslöydöksiä.
+- **Dokumentointi ja tarkistusten tila.** [Työnkulku](GYMFLOW_AGENT_WORKFLOW.md), [varmennus](GYMFLOW_AGENT_VERIFICATION.md), [tiekartta ja backlog](GYMFLOW_ROADMAP.md), [päätösten soveltaminen](GYMFLOW_DECISIONS.md#gf-agent-001--current-applicability), tekninen konteksti, README ja tämä loki kuvaavat voimassa olevan mallin ja säilyttävät aikaisemman historian. Lopullinen riippumaton QA ja katselmointi seuraavat dokumentointia. Niiden tulokset ja tarkistettu diff kirjataan toteutusraporttiin ja PR:ään.
+- **Varmennuksen rajat.** Windowsin natiiviroolien varmennus NOT RUN – LOCAL ONLY. Cloud-lukutehtävät kohdistuivat välitettyihin rooliohjeisiin. Codexin globaaleja asetuksia ja projektin luottamusasetuksia ei muutettu. Sovelluksen lint, build, kuva-auditointi, regressiot ja selain-/mobiilitestaus NOT RUN, koska diff koskee agenttikonfiguraatiota ja dokumentaatiota.
+- **Tutkimusrelevanssi ja seuraava vaihe.** Roolien luovutukset ja riippumaton katselmus ovat prosessinäyttöä. Tuottavuutta tai vaikutusta regressioihin ei mitattu. Seuraava ehdotettu tehtävä on GF-AGENT-003A Product Ownerin katselmoinnin jälkeen.

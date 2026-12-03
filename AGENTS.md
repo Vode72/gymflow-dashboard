@@ -6,7 +6,7 @@ Lue `docs/GYMFLOW_CONTEXT.md` (tekninen master), `README.md`, `package.json`, `d
 
 ## Projektin periaatteet
 
-GymFlow on mobile-first, offline-first workout diary / training dashboard. Visuaalinen suunta on premium minimal, SAP Light Beige / FleetFlow Light -henkinen. Offline-first on suunnitteluperiaate; PWA-valmius ei yksin todista testattua offline-toimintaa.
+GymFlow on mobile-first, offline-first workout diary / training dashboard. Visuaalinen suunta on premium minimal, SAP Light Beige / FleetFlow Light -henkinen. Offline-first on suunnitteluperiaate. Varmenna PWA:n ja offline-käytön toteutustila teknisestä kontekstista.
 
 GymFlow ei ole sosiaalinen fitness-sovellus, kalorilaskuri, AI-valmentaja, Excel-klooni eikä geneerinen harjoituslomake.
 
@@ -57,12 +57,16 @@ Päivitä jokaisen toteutusvaiheen jälkeen `docs/GYMFLOW_CONTEXT.md`: step numb
 
 Luovuta muutokset, testievidenssi, riskit ja avoimet asiat Controller-roolin tarkistukseen ja sen jälkeen käyttäjälle. Jos testi epäonnistuu, scope ylittyy tai tietojen yhteensopivuus vaarantuu, palauta työ korjattavaksi hyväksytyn scopen sisällä tai käyttäjän päätettäväksi, jos tarvitaan uusi rajaus.
 
-## GF-BASE-001 jälkeen sovellettava työnkulku
+## GF-AGENT-001:n työnkulku
 
-Lue ensin tämä tiedosto ja [tekninen master](docs/GYMFLOW_CONTEXT.md), sitten [päätökset](docs/GYMFLOW_DECISIONS.md), [roadmap](docs/GYMFLOW_ROADMAP.md), [työnkulku](docs/GYMFLOW_AGENT_WORKFLOW.md) ja [varmennus](docs/GYMFLOW_AGENT_VERIFICATION.md). Tarkista README, pakettimääritykset, kehitysloki, tutkimusmuistiinpanot ja tehtävän kannalta olennaiset lähteet. Varmenna origin, hae main, tarkista lähtörevisio, olemassa oleva työ ja päällekkäiset haarat/PR:t. Käytä tehtävähaaraa ja säilytä käyttäjän muutokset.
+Lue [tekninen master](docs/GYMFLOW_CONTEXT.md), [päätökset](docs/GYMFLOW_DECISIONS.md), [tiekartta ja backlog](docs/GYMFLOW_ROADMAP.md), [agenttityönkulku](docs/GYMFLOW_AGENT_WORKFLOW.md) ja [varmennus](docs/GYMFLOW_AGENT_VERIFICATION.md). Controller varmentaa originin, ajantasaisen main-revision, haaran, työpuun, avoimet PR:t, käyttöoikeudet ja agenttien saatavuuden. Käytä tehtävähaaraa tai Cloudin työhaaraa. Säilytä käyttäjän muutokset ja nykyiset globaalit Codex- ja luottamusasetukset.
 
-Hyväksytty tavoite on Controller sekä Product / UX, Architecture, Implementation, QA / Test, Reviewer ja Documentation. Controller valitsee tehtävän roolit käyttäjän hyväksymässä rajauksessa. Käytä enintään kolmea rinnakkaista aliagenttia, delegointisyvyyttä yksi, yhtä tuotantokoodin kirjoittajaa ja kahta automaattista korjauskierrosta. Loogiset oikeudet ja toteutuneet sandbox-oikeudet varmennetaan erikseen. Natiivimääritykset ja runtime ovat vielä varmentamatta. Jos vaadittu natiiviagentti ei käynnisty, tila on BLOCKED. Hiljainen korvaaminen on kielletty. GF-BASE-001:n yhden toimijan poikkeus koskee vain tätä tehtävää.
+Product Owner hyväksyy tehtävän, olennaiset päätökset ja lopputuloksen sekä päättää PR:n yhdistämisestä. ChatGPT tukee tuote-, UX- ja arkkitehtuurisuunnittelua. Codex-pääistunto toimii pysyvänä Project Managerina / Controllerina. Se luokittelee tehtävän S/M/L, perustelee roolivalinnan, nimeää tiedostovastuut ja valitsee hyväksytyn suoritusmallin. Viisi roolia ovat planner, implementer, qa, reviewer ja documentation.
 
-Pyydä omistajan hyväksyntä scopen laajentamiseen, hyväksymättömiin arkkitehtuuri-, datamalli- ja riippuvuusmuutoksiin, tuhoaviin dataoperaatioihin, mergeen ja tuotantoonvientiin. Controller voi hyväksytyssä tehtävässä luoda haaran, tarkistaa, commitoida, pushata tehtävähaaran ja avata PR:n. Älä force-pushaa, kirjoita jaettua historiaa uusiksi tai pushaa suoraan mainiin. Säilytä omistajan merge-päätös.
+Controller delegoi suoraan enintään kolmelle samanaikaiselle aliagentille. Yhteisessä työpuussa on kerrallaan yksi kirjoittaja. Planner ja Reviewer toimivat vain lukien, QA käyttää tarvittaessa väliaikaisia artefakteja ja Documentation kirjoittaa vain osoitettuihin dokumentteihin. Kaikki aliagentit raportoivat Controllerille. Controller pitää delegointisyvyyden yhtenä ja rajaa automaattiset korjauskierrokset kahteen. Rooliohjeet ja sandboxin tekniset oikeudet varmennetaan erikseen.
 
-Kirjaa toteutunut ympäristö, natiiviagenttien käynnistykset, testit ja rajoitteet. Erota historiallinen raportti, nykyinen varmennus ja suunnitelma. Ilmoita ajamatta jätetyt tarkistukset. Suunniteltu CI ja unified npm test eivät ole nykyisiä komentoja. Päivitä dokumentit niiden omistajuuden mukaan ja arvioi tutkimusrelevanssi jokaisessa olennaisessa tehtävässä. Jätä tuntemattomat mittarit tyhjiksi, merkitse itsekatselmointi ja käytä synteettistä testidataa. Pidä tunnukset, salaisuudet, tunnistettavat käyttäjätiedot ja luottamuksellinen tutkimusaineisto poissa reposta.
+Tee dokumentointi ennen lopullista QA:ta ja katselmointia. Kiinnitä riippumattomat tarkistukset samaan vakaaseen diffiin ja tarkistuta korjaukset uudelleen. Kirjaa todelliset agenttitunnisteet, komennot, tulokset, rajoitteet ja suoritusmalli. Kun vaadittu delegointi estyy, käytä tehtävässä hyväksyttyä vaihtoehtoista mallia sen edellytysten täyttyessä. Jos riippumaton tarkistus estyy, kirjaa este ja pysäytä hyväksymisporttiin.
+
+Controller hoitaa Git-julkaisutoimet tehtävän valtuutuksen ja ympäristön oikeuksien rajoissa. Älä pushaa mainiin, tee force pushia, kirjoita jaettua historiaa uusiksi tai yhdistä automaattisesti. Pyydä omistajan hyväksyntä olennaisiin arkkitehtuuri-, datamalli-, suunnittelu- ja prioriteettimuutoksiin, tehtävärajauksen laajentamiseen, hyväksymättömiin riippuvuuksiin, tuhoaviin dataoperaatioihin, ulkoisiin integraatioihin, käyttöönottoon, maksullisiin palveluihin ja PR:n yhdistämiseen.
+
+Erota historiallinen raportti, nykyinen varmennus ja suunnitelma. Arvioi tutkimusrelevanssi olennaisissa tehtävissä, jätä tuntemattomat mittarit tyhjiksi ja merkitse itsekatselmointi. Käytä synteettistä testidataa. Pidä tunnukset, salaisuudet, henkilökohtaiset treenitiedot, tunnistettavat käyttäjätiedot ja luottamuksellinen tutkimusaineisto poissa reposta ja julkisista raporteista.

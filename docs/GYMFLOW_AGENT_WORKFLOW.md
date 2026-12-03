@@ -1,27 +1,69 @@
 # GymFlow — Agent-assisted Development Workflow
 
-## Approved target workflow
+## Projektiorganisaatio
 
-Native configuration and runtime execution remain planned and unverified. GF-BASE-001 alone has explicit approval for one Codex actor to perform the responsibilities sequentially. Report that exception, zero launched agents and self-review in the task and research records. Any future single-actor fallback requires explicit approval.
+**Product Owner (käyttäjä)** omistaa tuotevision ja toiminnalliset vaatimukset. Hän hyväksyy UX- ja UI-ratkaisut ja merkittävät arkkitehtuuripäätökset, päättää olennaisesta priorisoinnista, valtuuttaa tehtävät ja hyväksyy lopputuloksen. Hän tekee jokaisen PR:n yhdistämispäätöksen.
 
-| Role | Responsibilities | Logical write policy |
+**Product & Architecture Advisor (ChatGPT)** tukee tuotesuunnittelua ja valmistaa vaatimukset, UX- ja UI-ratkaisut, arkkitehtuurivaihtoehdot, kehitystehtävät ja hyväksymiskriteerit. Se katselmoi toteutusraportit ja tukee Product Ownerin päätöksentekoa. Advisor toimii Codexin aliagenttiorganisaation ulkopuolella.
+
+**Project Manager / Controller (Codex-pääistunto)** ylläpitää varmennettua repository- ja projektitilannekuvaa, tiekarttaa ja backlogia. Se luokittelee tehtävät, valitsee agentit, ratkaisee työjärjestyksen, riippuvuudet ja tiedostovastuut, koordinoi hyväksyttyä toteutusta sekä vastaa laadunvarmistuksesta, hyväksymiskriteerien todentamisesta, dokumentaation ajantasaisuudesta, Git-työnkulusta, PR:stä ja toteutusraportista. Controller toimii pääistunnossa. Viisi rekisteröityä roolia ovat alla.
+
+Controller voi hyväksytyssä rajauksessa valita teknisen toteutustavan hyväksytyn arkkitehtuurin puitteissa, ajoittaa työn, koordinoida rinnakkaisia lukutehtäviä, palauttaa löydökset korjattaviksi, ylläpitää backlogia ja luoda tehtävähaaran, commitit sekä PR:n ympäristön sallimissa rajoissa. Product Ownerin erillinen hyväksyntä tarvitaan rajauksen ulkopuoliseen toiminnallisuuteen tai merkittävään laajennukseen, olennaiseen arkkitehtuuri- tai tietomallimuutokseen, hyväksytyn suunnitteluratkaisun tai olennaisen kehitysjärjestyksen muuttamiseen, hyväksymättömiin riippuvuuksiin, tuhoaviin dataoperaatioihin, ulkoisiin integraatioihin, käyttöönottoon, maksullisiin palveluihin ja PR:n yhdistämiseen.
+
+## Erikoistuneet agentit
+
+| Rooli | Vastuu ja luovutus | Tiedostoraja |
 | --- | --- | --- |
-| Controller | Verify repository, plan, select/delegate roles, enforce scope, coordinate gates, review, Git and report to owner | Coordination, read access and Git operations |
-| Product / UX | Requirements, journeys, mobile usability, accessibility, shared design, MUI/MD3 | Read-only planning |
-| Architecture | Domain, compatibility, storage, integrations, security and technical risk | Read-only planning |
-| Implementation | Approved production code, fixes, refactoring and authorized tests | Approved production and test code |
-| QA / Test | Plan and run regressions, failure, browser and mobile tests | Approved test code |
-| Reviewer | Review actual diff, scope, quality, architecture, data integrity, security and regressions | Read-only |
-| Documentation | Technical documents, history, decisions, tests and thesis evidence | Approved documentation only |
+| [planner](../.codex/agents/planner.toml) | Rajattu suunnitelma nykyisestä toteutuksesta ja päätöksistä. Raportoi tiedostot, riippuvuudet, riskit, avoimet päätökset ja testit. | Vain luku. |
+| [implementer](../.codex/agents/implementer.toml) | Hyväksytty toteutus ja testit. Raportoi muuttuneet tiedostot, todelliset tarkistustulokset ja esteet. | Vain Controllerin osoittamat tiedostot. Oma tarkistus on itsearviointia. |
+| [qa](../.codex/agents/qa.toml) | Riippumaton kriteeri-, regressio-, virhe- ja reunatapaustarkistus. Tarvittaessa mobiili, saavutettavuus, offline-käyttö ja tietojen eheys. Raportoi todelliset ajot ja puutteet. | Väliaikaiset testiartefaktit sallitaan. Palauta korjaustarpeet Controllerille. |
+| [reviewer](../.codex/agents/reviewer.toml) | Riippumaton katselmus lopullisesta diffistä. Raportoi rajaus-, laatu-, arkkitehtuuri-, tietoturva-, tietosuoja- ja regressiolöydökset vakavuuksineen. | Vain luku. Oma tarkistus on itsearviointia. |
+| [documentation](../.codex/agents/documentation.toml) | Päivittää lähdedokumentit, päätökset, kontekstin, tiekartan, backlogin ja todentamishistorian tehtävän mukaan. | Vain nimetyt dokumentit. Kirjaa todennetut tulokset ja omistajan hyväksymät päätökset. |
 
-1. Controller checks fetch, branch, revision, status, scope and acceptance criteria. It may run Product / UX and Architecture in parallel where needed.
-2. Controller delegates at depth one and runs at most three subagents concurrently. Use one production-code writer and prevent conflicting edits. Verify actual sandbox enforcement separately.
-3. QA and Reviewer may run in parallel after implementation and return reproducible evidence, findings by severity and limitations. Controller may order two automatic in-scope correction rounds. Escalate unresolved issues before another round.
-4. Documentation follows verified implementation and review, checks affected authoritative documents and records research relevance and evidence limitations.
-5. Controller checks diff, acceptance, tests, security, scope and documentation. Report READY, FIX REQUIRED, BLOCKED, REJECTED or NEEDS DECISION. A required native launch failure is BLOCKED. Report it and obtain explicit fallback approval before any substitution.
-6. In approved scope, Controller may branch, implement, test, correct, document, commit, push that branch and open a PR. Scope expansion, architecture/model/dependency changes outside approval, destructive data operations, merge and production deployment require separate owner approval. Preserve human merge control and keep auto-merge disabled on the task PR.
+Aliagentit raportoivat Controllerille. Delegointi ja Git-julkaisutoimet kuuluvat yksin Controllerille. Pidä yhteisessä työpuussa yksi kirjoittaja kerrallaan, enintään kolme samanaikaista aliagenttia ja delegointisyvyys yksi. Tarkista tiedostovastuu ennen kirjoitusvuoron vaihtumista. Rooliohjeet määrittävät loogiset vastuut. Ympäristön sandbox ja käyttöoikeudet määrittävät tekniset oikeudet.
 
-Phone workflow covers planning, initiation, Cloud execution, monitoring, PR/CI review, corrections, approval and failure recovery. Record device and environment, unsupported steps and desktop fallback. Verify native support and settings in GF-AGENT-002A, complete static verification, then collect separate CLI, VS Code, Cloud and phone evidence using the [verification framework](GYMFLOW_AGENT_VERIFICATION.md).
+## S/M/L-tehtäväluokitus
+
+| Luokka | Milloin | Oletustyönkulku |
+| --- | --- | --- |
+| S | Rajattu, vähäriskinen komponentti, bugikorjaus, teksti- tai dokumenttimuutos. | Controller → Implementer → riippumaton QA/Reviewer → PR. Planner tarpeen mukaan. Yksi riippumaton tarkistaja voi hoitaa molemmat vastuut riskin salliessa. Controller voi tehdä lyhyen dokumenttipäivityksen. |
+| M | Tavallinen toiminnallisuus tai usean tiedoston muutos, esimerkiksi treeninäkymä, ohjelmahallinta, historia, kehitysnäkymä tai teemoitus. | Controller → Planner → Implementer → tarvittaessa Documentation → erilliset riippumattomat QA ja Reviewer → PR. |
+| L | Laaja tai korkean riskin muutos, esimerkiksi tietomigraatio, tallennus, merkittävä offline/PWA-, tietoturva-, riippuvuus- tai ympäristömuutos. | Käytä kaikkia viittä roolia. Documentation on pakollinen. QA ja Reviewer toimivat erillisinä riippumattomina agentteina. |
+
+Kirjaa luokan ja roolivalinnan syyt. Laajenna tarkistuksia riskin mukaan myös S-tehtävissä.
+
+## Suoritusmallit
+
+### LOCAL_NATIVE
+
+Tarkista käytössä oleva Codex-versio, projektin luottamustila, [.codex/config.toml-rekisteröinti](../.codex/config.toml) ja ympäristön oikeudet. Käytä natiiveja rooleja, kun pääistunto tukee projektikohtaisia agentteja. Käynnistä rooli täsmällisellä `agent_type`-arvolla: `planner`, `implementer`, `qa`, `reviewer` tai `documentation`. Tallenna todelliset agenttitunnisteet, rooliohjeiden välittyminen ja roolikohtaiset tulokset. TOML-jäsennys osoittaa syntaksin. Ajonaikainen roolilataus vaatii pääistunnon todellisen delegoinnin. Erillinen `codex exec` -prosessi ei varmista pääistunnon delegointia. Säilytä projektin luottamusasetukset ja globaalit Codex-asetukset ilman erillistä hyväksyntää.
+
+### CLOUD_DELEGATED
+
+Käytä todellista Cloud-aliagenttia, kun pääistunnossa ei ole natiivia `agent_type`-valintaa ja tehtävä sallii Cloud-delegoinnin. Anna ennen työtä roolin nimi ja roolitiedoston polku, roolikohtaiset ohjeet, yhteiset [AGENTS.md-ohjeet](../AGENTS.md), tehtävätunniste, tavoite, hyväksytty rajaus, lähtörevisio, luettavat lähteet, tiedostovastuu, sallitut ja kielletyt toimet, hyväksymiskriteerit sekä raportointimuoto. Varmenna ohjeiden vaikutus todellisesta tehtävätuloksesta. Raportoi todellinen agenttitunniste ja suoritusmalli. Raportoi pääistunnon oma työ omana työnään.
+
+Cloud-delegointi osoittaa kyseisen Cloud-tehtävän delegoinnin. Merkitse suorittamaton paikallinen Windows-varmennus `NOT RUN – LOCAL ONLY`. Erota TOML:n staattinen validointi, natiivin roolin ajonaikainen lataus ja Cloud-delegointi. Kirjaa estyneestä delegoinnista todellinen syy ja arvioi hyväksytty vaihtoehtoinen malli. Jos riippumaton lopputarkistus estyy, pysäytä työ hyväksymisporttiin. GF-BASE-001:n yhden toimijan poikkeus koski kyseistä historiallista tehtävää.
+
+### Rajatut toimintavarmennukset
+
+Anna kullekin roolille todellinen lukutehtävä. Planner laatii pienen suunnitelman repositoryn rakenteesta. Implementer nimeää hyväksytyn toteutuksen tiedostorajat. QA tunnistaa todelliset testikomennot ja tarkistaa rajatun kriteerin. Reviewer katselmoi rajatun diffin. Documentation tunnistaa ensisijaiset dokumentit ja oikean kirjauskohteen. Kirjaa roolikohtaisesti käynnistys, tunniste, malli, rooli- ja yhteisohjeiden soveltaminen, tulos, rajoitusten noudattaminen ja esteet. Tarkista tekninen käyttöoikeuksien valvonta erillisenä kohteena [varmennusohjeen](GYMFLOW_AGENT_VERIFICATION.md) mukaan.
+
+## Hyväksymisportit ja Git
+
+1. **Preflight.** Varmenna valtuutus, rajaus, hyväksymiskriteerit, kohderepo ja origin, ajantasainen main-revisio, aktiivinen haara, työpuu, keskeneräiset muutokset ja avoimet PR:t. Arvioi tehtäväluokka, agenttien saatavuus, tiedostovastuut ja käyttöoikeudet. Suojaa käyttäjän työ ja kirjaa puuttuvat edellytykset.
+2. **Planning.** Planner laatii suunnitelman tehtäväluokan mukaan. Controller hyväksyy teknisen suunnitelman rajauksen sisällä ja palauttaa olennaiset avoimet päätökset Product Ownerille.
+3. **Implementation.** Implementer toteuttaa hyväksytyn suunnitelman osoitetuissa tiedostoissa. Noudata yhtä kirjoitusvuoroa ja jätä Plannerin ja Reviewerin työ lukutilaan.
+4. **Documentation.** Päivitä ensisijainen konteksti, päätösviitteet, tiekartta/backlog ja kehitysloki tarpeen mukaan. Erota hyväksytyt päätökset, ehdotukset ja avoimet kysymykset. Viimeistele dokumentit ennen lopullista QA:ta ja katselmointia.
+5. **Independent QA & Review.** Anna QA:lle ja Reviewerille sama vakaa diff ja kirjaa commit tai diffin tunniste. Riippumattomat lukutarkistukset voivat kulkea rinnakkain. Palauta löydökset Implementerille ja tarkistuta korjatut osat uudelleen. Enintään kaksi automaattista korjauskierrosta. Vie ratkaisemattomat löydökset Controllerin ja tarvittaessa Product Ownerin päätettäväksi.
+6. **Pull Request.** Controller tarkistaa tiedostorajauksen, ajaa `git diff --check` (myös staged diff ja uudet tiedostot), kokoaa kriteeri- ja toteutusraportin, commitoi ja avaa PR:n ympäristön salliessa. Käytä tehtävähaaraa tai Cloudin työhaaraa. Raportoi READY, PARTIAL tai BLOCKED ja tarkistuksissa PASS, FAIL, NOT RUN tai perusteltu N/A. Luovuta varmennettu PR-linkki Product Ownerille. Yhdistämispäätös kuuluu Product Ownerille. Automaattinen yhdistäminen, suora push mainiin, force push ja jaetun historian uudelleenkirjoittaminen ovat kiellettyjä.
+
+## GymFlow ja tarkistukset
+
+[Projektikonteksti](GYMFLOW_CONTEXT.md) kuvaa nykyisen React/Vite-sovelluksen, CSS:n ja paikallisen localStorage-tallennuksen. Seuraa [päätöksiä](GYMFLOW_DECISIONS.md) suunnitellussa MUI/Material Design 3 -henkisessä teemoituksessa, mobile-first- ja offline-first-työssä sekä PWA:ssa. Tarkista toteutustila ennen suunnittelua. Suojaa käyttäjän määrittelemät treenipäivät, useat saman päivän sessiot, luonnosten palautus ja tallennus, treenikirjaus, tallennettuun dataan perustuva historia, vanhan datan yhteensopivuus, saavutettavuus, ylläpidettävyys ja tietosuoja. Käytä testissä synteettistä aineistoa. Pidä henkilökohtaiset treenitiedot, tunnukset ja salaisuudet poissa versionhallinnasta ja julkisesta raportoinnista.
+
+Varmenna komennot [package.jsonista](../package.json), [README:stä](../README.md#regression-tests) ja mahdollisesta CI-konfiguraatiosta. Nykyiset sovelluksen tarkistukset sisältävät `npm run lint`, `npm run build`, `npm run audit:images` ja erilliset `node --test` -regressiot. GF-AGENT-001:n lähtörevisiossa ei ole versionhallittua CI-työnkulkua eikä yhdistettyä npm test -komentoa. Valitse diffin riskin mukaan soveltuvat yksikkö-, integraatio-, käyttöliittymä-, saavutettavuus-, offline-, yhteensopivuus- ja palautumistarkistukset. Agentti- ja dokumentaatiodiffissä tarkista vähintään TOML-syntaksi, viiden roolin rekisteröinti ja tiedostopolut, Markdown-rakenne ja suhteelliset linkit, roolien toimivaltarajat, tiedostorajaus, salaisuuksien puuttuminen ja Git-diffin eheys. Raportoi ajetut komennot, tulokset, varoitukset ja ajamatta jätetyt tarkistukset perusteluineen.
+
+Kirjaa toteutunut ympäristö, korjauskierrokset ja todentamisen rajat [kehityslokiin](GYMFLOW_DEVELOPMENT_LOG.md) tai toteutusraporttiin. Puhelinohjatun työn tapauksessa kirjaa laitteen ja ympäristön lisäksi suunnittelu, käynnistys, seuranta, PR/CI-katselmus, korjaukset, päätös ja mahdollinen työpöytävaramenettely. Erota historiallinen näyttö uusista havainnoista ja jätä tuntemattomat tutkimusmittarit tyhjiksi.
 
 ## Historical OP-001 baseline
 
